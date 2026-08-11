@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" demote-non-dropping-particle="never" default-locale="pl-PL">
+  <info>
+    <title>Przypisy dolne PL - Standardy dr Jaworek (Ibidem / op. cit.)</title>
+    <id>http://www.zotero.org/styles/przypisy-dolne-pl-jaworek</id>
+    <link href="http://www.zotero.org/styles/przypisy-dolne-pl-jaworek" rel="self"/>
+    <category citation-format="note"/>
+    <category field="generic-base"/>
+    <summary>Styl przypisow dolnych z uzyciem Ibidem i op. cit., wg wymogow edytorskich dr Magdaleny Jaworek.</summary>
+    <updated>2026-08-11T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</rights>
+  </info>
+
+  <locale xml:lang="pl">
+    <terms>
+      <term name="ibid">Ibidem</term>
+      <term name="op-cit">op. cit.</term>
+      <term name="presented at">Referat zaprezentowany na</term>
+    </terms>
+  </locale>
+
+  <!-- ===================== AUTHOR MACROS ===================== -->
+
+  <macro name="author-note">
+    <!-- First-citation form: Initial. Surname, Initial. Surname i Initial. Surname -->
+    <names variable="author">
+      <name and="text" initialize-with=". " delimiter=", " delimiter-precedes-last="always"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="publisher"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="author-note-short">
+    <!-- Used for op. cit. citations: same short form, first author + i in. if many -->
+    <names variable="author">
+      <name and="text" initialize-with=". " delimiter=", " delimiter-precedes-last="always" et-al-min="4" et-al-use-first="1"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="publisher"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="author-bib">
+    <!-- Bibliography form: Surname, Initial. i Surname, Initial. -->
+    <names variable="author">
+      <name and="text" initialize-with=". " delimiter=", " delimiter-precedes-last="never" name-as-sort-order="all" sort-separator=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="publisher"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="editor-note">
+    <names variable="editor">
+      <name and="text" initialize-with=". " delimiter=", " delimiter-precedes-last="never"/>
+      <label form="short" prefix=" (" suffix=")"/>
+    </names>
+  </macro>
+
+  <!-- ===================== DATE MACROS ===================== -->
+
+  <macro name="issued-year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="issued-year-month">
+    <date variable="issued" delimiter=", ">
+      <date-part name="year"/>
+      <date-part name="month" form="long"/>
+    </date>
+  </macro>
+
+  <macro name="accessed-date">
+    <date variable="accessed" form="numeric"/>
+  </macro>
+
+  <!-- ===================== TITLE MACROS ===================== -->
+
+  <macro name="title-italic">
+    <text variable="title" font-style="italic"/>
+  </macro>
+
+  <macro name="container-title-italic">
+    <text variable="container-title" font-style="italic"/>
+  </macro>
+
+  <macro name="title-short-italic">
+    <text variable="title" form="short" font-style="italic"/>
+  </macro>
+
+  <macro name="container-quoted">
+    <text variable="container-title" quotes="true"/>
+  </macro>
+
+  <!-- ===================== FIRST-CITATION FORMS (per type) ===================== -->
+
+  <macro name="note-first-book">
+    <group delimiter=", ">
+      <text macro="author-note"/>
+      <text macro="title-italic"/>
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+      <text macro="issued-year"/>
+    </group>
+  </macro>
+
+  <macro name="note-first-chapter">
+    <group delimiter=" ">
+      <group delimiter=", " suffix=",">
+        <text macro="author-note"/>
+      </group>
+      <group prefix="(" suffix=")." delimiter=", ">
+        <text macro="issued-year"/>
+      </group>
+      <group delimiter=" ">
+        <text variable="title"/>
+        <text term="in" prefix="[" suffix=":]" text-case="lowercase"/>
+        <text macro="container-title-italic" suffix="."/>
+      </group>
+      <group delimiter=", ">
+        <text macro="editor-note"/>
+        <text variable="page"/>
+        <text variable="publisher"/>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="note-first-article">
+    <group delimiter=", ">
+      <text macro="author-note"/>
+      <text macro="title-italic"/>
+      <text macro="container-quoted"/>
+      <text variable="volume"/>
+      <text macro="issued-year"/>
+    </group>
+  </macro>
+
+  <macro name="note-first-webreport">
+    <group delimiter=" ">
+      <group delimiter=", " suffix=",">
+        <text macro="author-note"/>
+      </group>
+      <group prefix="(" suffix=")." delimiter=", ">
+        <text macro="issued-year-month"/>
+      </group>
+      <group delimiter=", ">
+        <text variable="title"/>
+        <text macro="container-quoted"/>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="note-first-conference">
+    <group delimiter=". ">
+      <group delimiter=" ">
+        <group delimiter=", " suffix=",">
+          <text macro="author-note"/>
+        </group>
+        <group prefix="(" suffix=")." delimiter=", ">
+          <text macro="issued-year-month"/>
+        </group>
+      </group>
+      <text variable="title" suffix="."/>
+      <group delimiter=" ">
+        <text term="presented at"/>
+        <choose>
+          <if variable="event-title">
+            <text variable="event-title"/>
+          </if>
+          <else>
+            <text variable="event" suffix="."/>
+          </else>
+        </choose>
+      </group>
+      <text variable="event-place"/>
+    </group>
+  </macro>
+
+  <macro name="access-suffix">
+    <choose>
+      <if variable="URL">
+        <group delimiter=" ">
+          <text term="retrieved"/>
+          <group prefix="(" suffix=")">
+            <text macro="accessed-date"/>
+          </group>
+          <text value="z:"/>
+          <text variable="URL"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="note-first-by-type">
+    <group delimiter=", ">
+      <choose>
+        <if type="book">
+          <text macro="note-first-book"/>
+        </if>
+        <else-if type="chapter entry entry-dictionary entry-encyclopedia" match="any">
+          <text macro="note-first-chapter"/>
+        </else-if>
+        <else-if type="article-journal">
+          <text macro="note-first-article"/>
+        </else-if>
+        <else-if type="paper-conference speech" match="any">
+          <text macro="note-first-conference"/>
+        </else-if>
+        <else>
+          <text macro="note-first-webreport"/>
+        </else>
+      </choose>
+    </group>
+    <choose>
+      <if variable="locator">
+        <text variable="locator" prefix=", s. "/>
+      </if>
+    </choose>
+    <choose>
+      <if variable="URL">
+        <text macro="access-suffix" prefix=", "/>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- ===================== SUBSEQUENT (op. cit.) ===================== -->
+
+  <macro name="note-subsequent">
+    <group delimiter=", ">
+      <text macro="author-note-short"/>
+      <choose>
+        <if disambiguate="true">
+          <text macro="title-short-italic"/>
+        </if>
+      </choose>
+      <text term="op-cit"/>
+    </group>
+    <choose>
+      <if variable="locator">
+        <text variable="locator" prefix=", s. "/>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- ===================== CITATION (FOOTNOTES) ===================== -->
+
+  <citation>
+    <layout delimiter="; " suffix=".">
+      <choose>
+        <if position="ibid-with-locator">
+          <group delimiter=", ">
+            <text term="ibid" text-case="capitalize-first"/>
+            <text variable="locator" prefix="s. "/>
+          </group>
+        </if>
+        <else-if position="ibid">
+          <text term="ibid" text-case="capitalize-first"/>
+        </else-if>
+        <else-if position="subsequent">
+          <text macro="note-subsequent"/>
+        </else-if>
+        <else>
+          <text macro="note-first-by-type"/>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+
+  <!-- ===================== BIBLIOGRAPHY ===================== -->
+
+  <macro name="bib-book">
+    <group delimiter=", ">
+      <text macro="title-italic"/>
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+
+  <macro name="bib-chapter">
+    <group delimiter=" ">
+      <text variable="title"/>
+      <text term="in" prefix="[" suffix=":]" text-case="lowercase"/>
+      <text macro="container-title-italic" suffix="."/>
+    </group>
+    <group delimiter=", " prefix=" ">
+      <text macro="editor-note"/>
+      <text variable="page"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+
+  <macro name="bib-article">
+    <group delimiter=", ">
+      <text macro="title-italic"/>
+      <text macro="container-quoted"/>
+      <text variable="volume"/>
+      <text variable="page"/>
+    </group>
+  </macro>
+
+  <macro name="bib-webreport">
+    <group delimiter=", ">
+      <text variable="title"/>
+      <text macro="container-quoted"/>
+    </group>
+    <choose>
+      <if variable="URL">
+        <text macro="access-suffix" prefix=", "/>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="bib-conference">
+    <group delimiter=". ">
+      <text variable="title"/>
+      <group delimiter=" ">
+        <text term="presented at"/>
+        <choose>
+          <if variable="event-title">
+            <text variable="event-title"/>
+          </if>
+          <else>
+            <text variable="event"/>
+          </else>
+        </choose>
+      </group>
+      <text variable="event-place"/>
+    </group>
+  </macro>
+
+  <bibliography entry-spacing="0" line-spacing="2" hanging-indent="false">
+    <sort>
+      <key macro="author-bib"/>
+      <key macro="issued-year"/>
+    </sort>
+    <layout suffix=".">
+      <group delimiter=" ">
+        <text macro="author-bib"/>
+        <group prefix="(" suffix=")." delimiter=", ">
+          <choose>
+            <if variable="issued">
+              <date variable="issued" delimiter=", ">
+                <date-part name="year"/>
+                <date-part name="month" form="long"/>
+              </date>
+            </if>
+          </choose>
+        </group>
+        <choose>
+          <if type="book">
+            <text macro="bib-book"/>
+          </if>
+          <else-if type="chapter entry entry-dictionary entry-encyclopedia" match="any">
+            <text macro="bib-chapter"/>
+          </else-if>
+          <else-if type="article-journal">
+            <text macro="bib-article"/>
+          </else-if>
+          <else-if type="paper-conference speech" match="any">
+            <text macro="bib-conference"/>
+          </else-if>
+          <else>
+            <text macro="bib-webreport"/>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+
+</style>
